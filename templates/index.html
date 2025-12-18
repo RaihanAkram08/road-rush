@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Rush - Avoid Obstacles</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🚗 ROAD RUSH 🚗</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    SCORE<br>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    TIME<br>
+                    <span id="time">0</span>s
+                </div>
+                <div class="stat">
+                    SPEED<br>
+                    <span id="speed">1.0</span>x
+                </div>
+                <div class="stat">
+                    PASSED<br>
+                    <span id="passed">0</span>/<span id="total">0</span>
+                </div>
+            </div>
+            <div class="speed-bar">
+                <div id="speedFill" class="speed-fill"></div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        
+        <div class="controls">
+            <p>Dodge the incoming vehicles! Game gets faster every 10 seconds.</p>
+            <p class="instruction">Press P to pause | SPACE to restart</p>
+        </div>
+        
+        <div class="game-controls">
+            <button id="leftBtn" class="control-btn">←</button>
+            <button id="rightBtn" class="control-btn">→</button>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen-overlay">
+            <div class="screen-content">
+                <h2>ROAD RUSH</h2>
+                <p>Drive carefully and avoid collisions!</p>
+                
+                <div class="instructions-list">
+                    <h3>🎮 HOW TO PLAY:</h3>
+                    <ul>
+                        <li>Use LEFT/RIGHT arrow keys or buttons to move your car</li>
+                        <li>Avoid all incoming vehicles</li>
+                        <li>Game speed increases every 10 seconds</li>
+                        <li>Press P to pause the game</li>
+                        <li>Press SPACE to restart</li>
+                    </ul>
+                    
+                    <h3>🚫 AVOID THESE:</h3>
+                    <ul>
+                        <li>🟡 Yellow cars</li>
+                        <li>🔴 Red trucks</li>
+                        <li>🟣 Purple buses</li>
+                        <li>🟠 Orange motorcycles</li>
+                    </ul>
+                </div>
+                
+                <button id="startBtn" class="btn">START GAME</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen-overlay hidden">
+            <div class="screen-content">
+                <h2>🏁 GAME OVER</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="label">FINAL SCORE</div>
+                        <div class="value" id="finalScore">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">TIME SURVIVED</div>
+                        <div class="value" id="finalTime">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">OBSTACLES PASSED</div>
+                        <div class="value" id="finalPassed">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">TOTAL OBSTACLES</div>
+                        <div class="value" id="finalTotal">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-box" style="grid-column: 1 / -1;">
+                    <div class="label">SUCCESS RATE</div>
+                    <div class="value accuracy" id="finalAccuracy">0%</div>
+                </div>
+                
+                <button id="restartBtn" class="btn">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pauseScreen" class="screen-overlay hidden">
+            <div class="screen-content">
+                <h2>⏸️ GAME PAUSED</h2>
+                <p>Press P to continue playing</p>
+                <button onclick="window.location.reload()" class="btn">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>
